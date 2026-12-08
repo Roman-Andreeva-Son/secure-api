@@ -25,6 +25,10 @@ def create_app(config: dict | None = None) -> Flask:
         # работы процесса (токены перестанут действовать после перезапуска).
         secret = secrets.token_hex(32)
         logging.getLogger(__name__).warning("JWT_SECRET не задан, использован временный секрет")
+    # PyJWT не проверяет длину HMAC-ключа (CVE-2025-45770), поэтому это делает приложение:
+    # для HS256 ключ должен быть не короче 256 бит (RFC 7518, п. 3.2).
+    if len(secret.encode()) < 32:
+        raise RuntimeError("JWT_SECRET слишком короткий: нужно не меньше 32 байт")
     app.config["JWT_SECRET"] = secret
 
     if config:
