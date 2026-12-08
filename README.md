@@ -122,4 +122,4 @@ curl.exe -i http://127.0.0.1:5000/api/data
 ![pip-audit](docs/screenshots/05_pip_audit.png)
 ![dependency-check](docs/screenshots/06_dependency_check.png)
 
-Последний успешный запуск pipeline: https://github.com/Roman-Andreeva-Son/secure-api/actions/runs/48156532693/secure-api/actions/runs/123456789>
+Последний успешный запуск pipeline: https://github.com/Roman-Andreeva-Son/secure-api/actions/runs/48156532693
