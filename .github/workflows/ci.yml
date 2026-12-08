@@ -115,6 +115,7 @@ jobs:
       - name: Запуск Dependency-Check (job падает при CVSS >= 7, то есть High/Critical)
         shell: bash
         run: |
+          mkdir -p "$GITHUB_WORKSPACE/reports"
           ARGS=()
           if [ -n "$NVD_API_KEY" ]; then
             ARGS+=(--nvdApiKey "$NVD_API_KEY")
@@ -130,7 +131,7 @@ jobs:
             --suppression dependency-check-suppressions.xml \
             --data ~/.dependency-check-data \
             --format HTML --format JSON \
-            --out reports \
+            --out "$GITHUB_WORKSPACE/reports" \
             --failOnCVSS 7 \
             "${ARGS[@]}"
 
