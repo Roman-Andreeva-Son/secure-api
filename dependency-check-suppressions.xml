@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Подавление ложных срабатываний OWASP Dependency-Check.
+  Сейчас пусто: ложных срабатываний нет. Если сканер ошибочно сопоставит пакет с чужим CPE,
+  добавьте сюда блок <suppress> с обоснованием (кнопка "suppress" в HTML-отчёте генерирует его сама).
+-->
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+</suppressions>
